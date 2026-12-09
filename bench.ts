@@ -11,7 +11,6 @@ import killPort from 'kill-port'
 import { emitKeypressEvents } from 'node:readline'
 
 export const whitelists: string[] = [
-	'bun/elysia',
 	'node/elysia',
 	'node/express',
 	'node/express-4',
