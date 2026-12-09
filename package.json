@@ -18,7 +18,7 @@
     "@nestjs/platform-express": "^11.2.8",
     "@oakserver/oak": "^14.1.0",
     "effect": "4.1.2",
-    "elysia": "2.0.0-rc.4",
+    "elysia": "^2.0.0-rc.4",
     "express": "^5.3.0",
     "express-4": "npm:express@^4",
     "fastify": "^5.12.8",
