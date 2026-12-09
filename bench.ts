@@ -12,6 +12,7 @@ import { emitKeypressEvents } from 'node:readline'
 
 export const whitelists: string[] = [
 	'node/elysia',
+	'node/elysia-1/index',
 	'node/express',
 	'node/express-4',
 	'node/fastify',

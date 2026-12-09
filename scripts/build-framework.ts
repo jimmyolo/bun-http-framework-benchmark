@@ -4,20 +4,20 @@ import { aot } from 'elysia/plugin/aot/bun'
 const target = Bun.argv[2]
 if (!target) throw new Error('Usage: bun scripts/build-framework.ts <runtime/framework>')
 
-if (
-	target === 'node/adonis/index' &&
-	!existsSync('src/node/adonis/node_modules/@adonisjs/core')
-) {
+let [runtime, framework, index] = target.split('/')
+
+// A target folder with its own package.json resolves its own copies, such as an older major than the root installs.
+const own = `src/${runtime}/${framework}`
+if (index && existsSync(`${own}/package.json`) && !existsSync(`${own}/node_modules`)) {
+	const locked = existsSync(`${own}/bun.lockb`) || existsSync(`${own}/bun.lock`)
 	const install = Bun.spawn({
-		cmd: ['bun', 'install', '--cwd', 'src/node/adonis', '--frozen-lockfile'],
+		cmd: ['bun', 'install', '--cwd', own, ...(locked ? ['--frozen-lockfile'] : [])],
 		stdout: 'inherit',
 		stderr: 'inherit'
 	})
 	if ((await install.exited) !== 0)
-		throw new Error('Adonis dependencies failed to install')
+		throw new Error(`${target} dependencies failed to install`)
 }
-
-let [runtime, framework, index] = target.split('/')
 if (runtime !== 'bun' && runtime !== 'node')
 	throw new Error(`Bun.build does not support the ${runtime} runtime`)
 const isEffectV4 = target === 'node/effect'
