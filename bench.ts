@@ -17,7 +17,6 @@ export const whitelists: string[] = [
 	'node/express-4',
 	'node/fastify',
 	'node/u-expresso',
-	'node/u-expresso-declarative',
 	'node/ultimate-express',
 	'node/uws'
 ]

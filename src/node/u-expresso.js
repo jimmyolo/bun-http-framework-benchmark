@@ -5,7 +5,7 @@ const { extraRoutes } = require('../extra-routes.mjs')
 const app = uExpresso()
 app.set('etag', false)
 app.set('x-powered-by', false)
-app.set('declarative responses', false)
+app.set('declarative responses', true)
 
 for (const route of extraRoutes) {
 	app.get(route, (_req, res) => res.send('ok'))
