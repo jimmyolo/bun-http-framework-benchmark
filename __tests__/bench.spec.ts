@@ -53,8 +53,8 @@ describe('benchmark options', () => {
 			}
 		])
 
-		expect(markdown).toContain('| elysia    | bun     |  850.00 |')
-		expect(markdown).toContain('| --------- | ------- | ------: |')
+		expect(markdown).toContain('| elysia 2.x | bun     |  850.00 |')
+		expect(markdown).toContain('| ---------- | ------- | ------: |')
 		expect(markdown).toContain('150.0 KB')
 		expect(markdown).toContain('10.0 / 12.0 MB')
 	})
@@ -80,6 +80,25 @@ describe('benchmark options', () => {
 		expect(second).toContain(
 			'| lower     | node    | 23,930.29 | 57,534.00 | 71.90 | 38,115.25 |  0.00 |'
 		)
+	})
+
+	it('labels Elysia rows with their major version and keeps other names', () => {
+		const rows = renderResults(
+			['elysia', 'elysia-1', 'elysia-aot'].map((name) => ({
+				name,
+				runtime: 'node' as const,
+				throughput: [1, 1, 1, 1],
+				bundleSize: null,
+				startupMs: 1,
+				memoryBefore: null,
+				memoryAfter: null
+			}))
+		)
+			.split('\n')
+			.slice(2)
+			.map((line) => line.split('|')[1]!.trim())
+
+		expect(rows).toEqual(['elysia 2.x', 'elysia 1.x', 'elysia-aot'])
 	})
 
 	it('defines unique background routes', () => {

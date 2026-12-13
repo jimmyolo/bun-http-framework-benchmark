@@ -490,6 +490,12 @@ export const renderReadme = (
 	)
 }
 
+// Directory names stay as they are; the table spells out the major version.
+const frameworkLabels = new Map([
+	['elysia', 'elysia 2.x'],
+	['elysia-1', 'elysia 1.x']
+])
+
 export const renderResults = (results: BenchmarkResult[]) => {
 	const headers = [
 		'Framework',
@@ -512,7 +518,7 @@ export const renderResults = (results: BenchmarkResult[]) => {
 		}))
 		.sort((a, b) => b.average - a.average)
 		.map((result) => [
-			result.name,
+			frameworkLabels.get(result.name) ?? result.name,
 			result.runtime,
 			formatNumber(result.average),
 			...result.throughput.map(formatNumber),

@@ -17,6 +17,8 @@ const logoFiles = {
 }
 const logoAliases = {
 	'elysia-aot': 'elysia',
+	'elysia 2.x': 'elysia',
+	'elysia 1.x': 'elysia',
 	'bun-web-standard': 'bun',
 	'deno-web-standard': 'deno'
 }

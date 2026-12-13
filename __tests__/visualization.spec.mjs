@@ -214,7 +214,7 @@ describe('visual options', () => {
 
 describe('framework logos', () => {
 	test('aliases share the canonical local logo', () => {
-		for (const [alias, canonical] of [['elysia-aot', 'elysia'], ['bun-web-standard', 'bun'], ['deno-web-standard', 'deno']])
+		for (const [alias, canonical] of [['elysia-aot', 'elysia'], ['elysia 2.x', 'elysia'], ['elysia 1.x', 'elysia'], ['bun-web-standard', 'bun'], ['deno-web-standard', 'deno']])
 			expect(frameworkLogo(alias)).toEqual(frameworkLogo(canonical))
 	})
 
