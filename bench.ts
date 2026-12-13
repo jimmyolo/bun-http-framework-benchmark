@@ -459,7 +459,10 @@ const runFramework = async (
 	}
 }
 
-const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 })
+const number = new Intl.NumberFormat('en-US', {
+	minimumFractionDigits: 2,
+	maximumFractionDigits: 2
+})
 const formatNumber = (value: number) => number.format(value)
 const formatBytes = (bytes: number | null) =>
 	bytes === null

@@ -53,10 +53,33 @@ describe('benchmark options', () => {
 			}
 		])
 
-		expect(markdown).toContain('| elysia    | bun     |     850 |')
+		expect(markdown).toContain('| elysia    | bun     |  850.00 |')
 		expect(markdown).toContain('| --------- | ------- | ------: |')
 		expect(markdown).toContain('150.0 KB')
 		expect(markdown).toContain('10.0 / 12.0 MB')
+	})
+
+	it('shows throughput with two decimals and sorts by the raw average', () => {
+		const result = (name: string, throughput: number[]) => ({
+			name,
+			runtime: 'node' as const,
+			throughput,
+			bundleSize: null,
+			startupMs: 1,
+			memoryBefore: null,
+			memoryAfter: null
+		})
+		const [, , first, second] = renderResults([
+			result('lower', [57534, 71.9, 38115.248, 0.001]),
+			result('higher', [57534, 71.9, 38115.248, 0.004])
+		]).split('\n')
+
+		expect(first).toContain(
+			'| higher    | node    | 23,930.29 | 57,534.00 | 71.90 | 38,115.25 |  0.00 |'
+		)
+		expect(second).toContain(
+			'| lower     | node    | 23,930.29 | 57,534.00 | 71.90 | 38,115.25 |  0.00 |'
+		)
 	})
 
 	it('defines unique background routes', () => {
