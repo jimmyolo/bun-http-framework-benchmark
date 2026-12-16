@@ -1,52 +1,51 @@
 {
   "name": "bun-http-framework-benchmark",
   "scripts": {
+    "build:elysia-aot": "bun scripts/build-framework.ts bun/elysia-aot",
     "benchmark": "bun bench.ts",
     "kill-port": "kill-port 3000",
-    "ts-node": "ts-node"
-  },
-  "devDependencies": {
-    "@hono/node-server": "^1.14.1",
-    "@types/bun": "^1.2.12",
-    "@types/express": "^5.0.1",
-    "@types/kill-port": "^2.0.3",
-    "@types/koa": "^2.15.0",
-    "@types/koa-bodyparser": "^4.3.12",
-    "@types/koa-router": "^7.4.8"
+    "verify": "bun scripts/verify-frameworks.ts"
   },
   "dependencies": {
-    "@bit-js/byte": "^2.0.0",
-    "@elysiajs/fn": "^0.6.1",
-    "@elysiajs/node": "1.2.6",
-    "@hapi/hapi": "^21.4.0",
+    "@effect/platform-bun": "4.1.2",
+    "@effect/platform-node": "4.1.2",
+    "@elysia/node": "^2.0.0-beta.3",
+    "@hapi/hapi": "^21.4.13",
+    "@jimmyolo/u-expresso": "github:jimmyolo/uexpresso#v2.11.0",
     "@nbit/bun": "^0.13.4",
-    "@nestjs/common": "^11.1.0",
-    "@nestjs/core": "^11.1.0",
-    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/common": "^11.2.8",
+    "@nestjs/core": "^11.2.8",
+    "@nestjs/platform-express": "^11.2.8",
     "@oakserver/oak": "^14.1.0",
-    "bunrest": "^1.3.8",
-    "elysia": "^1.3.0",
-    "express": "^5.1.0",
-    "fastify": "^5.3.2",
-    "h3": "^1.15.3",
-    "hono": "^4.7.8",
-    "hyper-express": "^6.17.3",
+    "effect": "4.1.2",
+    "elysia": "^2.0.0-rc.4",
+    "express": "^5.3.0",
+    "express-4": "npm:express@^4",
+    "fastify": "^5.12.8",
+    "h3": "^2.0.8",
+    "hono": "^4.13.17",
+    "hyper-express": "^7.0.2",
     "kill-port": "^2.0.1",
-    "koa": "^3.0.0",
+    "koa": "^3.3.0",
     "koa-bodyparser": "^4.4.1",
-    "koa-router": "^13.0.1",
-    "nhttp-land": "^1.3.26",
+    "koa-router": "^14.0.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.8.3",
-    "uWebSockets.js": "github:uNetworking/uWebSockets.js#v20.51.0",
-    "ultimate-express": "^1.4.9",
-    "vixeny": "^0.1.53",
-    "wobe": "^1.1.10"
+    "typebox": "^1.4.6",
+    "typescript": "^7.0.2",
+    "uWebSockets.js": "github:uNetworking/uWebSockets.js#v20.69.0",
+    "ultimate-express": "^2.2.4"
   },
-  "module": "index.ts",
+  "devDependencies": {
+    "@hono/node-server": "^2.1.6",
+    "@types/bun": "^1.4.4",
+    "@types/express": "^5.0.6",
+    "@types/kill-port": "^2.0.3",
+    "@types/koa": "^3.0.3",
+    "@types/koa-bodyparser": "^4.3.13",
+    "@types/koa-router": "^7.4.10"
+  },
   "peerDependencies": {
-    "typescript": "^5.0.0"
+    "typescript": "^7.0.2"
   }
 }
